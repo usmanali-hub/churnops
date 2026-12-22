@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "churnops"
+version = "0.1.0"
+description = "Churn model deployed with drift monitoring (seeded synthetic data, sklearn + stdlib serving)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Usman Ali" }]
+dependencies = ["numpy", "scikit-learn"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+churnops = "churnops.cli:main"
+
+[tool.setuptools]
+packages = ["churnops"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

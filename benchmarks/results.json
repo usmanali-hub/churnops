@@ -1,0 +1,194 @@
+{
+  "config": {
+    "n": 6000,
+    "seed": 42,
+    "drift_n": 2000,
+    "drift_seed": 7,
+    "data": "seeded synthetic, no real customer data"
+  },
+  "split": {
+    "n_train": 4500,
+    "n_test": 1500,
+    "train_prevalence": 0.24133333333333334,
+    "test_prevalence": 0.24133333333333334
+  },
+  "metrics": {
+    "majority_baseline": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.24133333333333334,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier": 0.18309155555555556,
+      "threshold": 0.5,
+      "predicted_positive_rate": 0.0
+    },
+    "logistic_regression": {
+      "roc_auc": 0.7996824903630485,
+      "pr_auc": 0.5818749057791597,
+      "precision": 0.6458333333333334,
+      "recall": 0.3425414364640884,
+      "f1": 0.44765342960288806,
+      "brier": 0.1408862221854058,
+      "threshold": 0.5,
+      "predicted_positive_rate": 0.128
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.7404868481099924,
+      "pr_auc": 0.4880624333401722,
+      "precision": 0.5462555066079295,
+      "recall": 0.3425414364640884,
+      "f1": 0.42105263157894735,
+      "brier": 0.16377946818604905,
+      "threshold": 0.5,
+      "predicted_positive_rate": 0.15133333333333332
+    }
+  },
+  "drift_unshifted": {
+    "n_reference": 2000,
+    "n_current": 2000,
+    "psi_watch_threshold": 0.1,
+    "psi_alert_threshold": 0.2,
+    "per_feature": {
+      "tenure_months": {
+        "psi": 0.010548681576088719,
+        "ks": 0.04049999999999998,
+        "status": "stable",
+        "reference_mean": 29.0407689106308,
+        "current_mean": 30.181489531017004
+      },
+      "monthly_charges": {
+        "psi": 0.011028477576977615,
+        "ks": 0.030500000000000083,
+        "status": "stable",
+        "reference_mean": 77.9199667071537,
+        "current_mean": 77.7573336020823
+      },
+      "support_tickets_90d": {
+        "psi": 0.007895516797009412,
+        "ks": 0.016000000000000014,
+        "status": "stable",
+        "reference_mean": 1.135,
+        "current_mean": 1.114
+      },
+      "usage_gb_30d": {
+        "psi": 0.01065071275589033,
+        "ks": 0.023500000000000076,
+        "status": "stable",
+        "reference_mean": 54.06537404445326,
+        "current_mean": 55.606051252751776
+      },
+      "login_days_30d": {
+        "psi": 0.007690457996377089,
+        "ks": 0.014000000000000012,
+        "status": "stable",
+        "reference_mean": 16.9185,
+        "current_mean": 17.0195
+      },
+      "month_to_month": {
+        "psi": 0.0007387322296225254,
+        "ks": 0.013499999999999956,
+        "status": "stable",
+        "reference_mean": 0.4495,
+        "current_mean": 0.436
+      },
+      "payment_failures_12m": {
+        "psi": 0.004113141986636764,
+        "ks": 0.031000000000000028,
+        "status": "stable",
+        "reference_mean": 0.488,
+        "current_mean": 0.448
+      },
+      "discount_pct": {
+        "psi": 0.017228431373839333,
+        "ks": 0.04249999999999998,
+        "status": "stable",
+        "reference_mean": 12.047190439628544,
+        "current_mean": 12.437384122928146
+      }
+    },
+    "worst_feature": "discount_pct",
+    "max_psi": 0.017228431373839333,
+    "alert": false,
+    "alert_features": []
+  },
+  "drift_shifted": {
+    "n_reference": 2000,
+    "n_current": 2000,
+    "psi_watch_threshold": 0.1,
+    "psi_alert_threshold": 0.2,
+    "per_feature": {
+      "tenure_months": {
+        "psi": 0.029984787973746783,
+        "ks": 0.069,
+        "status": "stable",
+        "reference_mean": 29.0407689106308,
+        "current_mean": 26.175448370083185
+      },
+      "monthly_charges": {
+        "psi": 0.19616888553944622,
+        "ks": 0.1775,
+        "status": "watch",
+        "reference_mean": 77.9199667071537,
+        "current_mean": 89.69674158979484
+      },
+      "support_tickets_90d": {
+        "psi": 0.16412002489068675,
+        "ks": 0.1725,
+        "status": "watch",
+        "reference_mean": 1.135,
+        "current_mean": 1.6265
+      },
+      "usage_gb_30d": {
+        "psi": 0.08636657959875159,
+        "ks": 0.124,
+        "status": "stable",
+        "reference_mean": 54.06537404445326,
+        "current_mean": 46.12250303871309
+      },
+      "login_days_30d": {
+        "psi": 0.2349180139340964,
+        "ks": 0.19100000000000006,
+        "status": "alert",
+        "reference_mean": 16.9185,
+        "current_mean": 13.991
+      },
+      "month_to_month": {
+        "psi": 0.09401572269700503,
+        "ks": 0.15249999999999997,
+        "status": "stable",
+        "reference_mean": 0.4495,
+        "current_mean": 0.602
+      },
+      "payment_failures_12m": {
+        "psi": 0.0399678068592864,
+        "ks": 0.09899999999999998,
+        "status": "stable",
+        "reference_mean": 0.488,
+        "current_mean": 0.665
+      },
+      "discount_pct": {
+        "psi": 0.17464214718770132,
+        "ks": 0.16350000000000003,
+        "status": "watch",
+        "reference_mean": 12.047190439628544,
+        "current_mean": 9.384170612318961
+      }
+    },
+    "worst_feature": "login_days_30d",
+    "max_psi": 0.2349180139340964,
+    "alert": true,
+    "alert_features": [
+      "login_days_30d"
+    ]
+  },
+  "shifted_window_churn_rate": 0.4585,
+  "latency": {
+    "single_row_mean_ms": 0.28282331000082195,
+    "single_row_p95_ms": 0.3321035500221114,
+    "single_row_n": 500,
+    "batch_rows": 5000,
+    "batch_best_seconds": 0.0005132599999342347,
+    "batch_rows_per_second": 9741651.405994356
+  }
+}
